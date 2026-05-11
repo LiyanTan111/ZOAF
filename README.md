@@ -82,10 +82,16 @@ python -m baselines.de_22param    --objective peaking --budget 100   --popsize 1
 python -m baselines.pso_22param   --objective peaking --budget 100                --seed 1
 python -m baselines.turbo_22param --objective peaking --total_budget 100 --n_initial 30 --seed 1
 python -m baselines.autockt.train_autockt --objective peaking --budget 100
+
+# DNN-Opt: 3 stages — collect data, train DNN, then inference
+python -m baselines.dnn_opt.dnn_runner --collect --samples 1000
+python -m baselines.dnn_opt.dnn_runner --train --train_focus peaking
+python -m baselines.dnn_opt.dnn_runner --optimize --target_peaking 0.1
 ```
 
 CMA-ES / DE / PSO / TuRBO only need `numpy + scipy + scikit-learn`; AutoCkt
-also needs `gymnasium + stable-baselines3`. See `requirements.txt`.
+also needs `gymnasium + stable-baselines3`; DNN-Opt needs `torch`.
+See `requirements.txt`.
 
 ## License
 

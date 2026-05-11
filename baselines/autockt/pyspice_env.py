@@ -170,24 +170,15 @@ class PySpiceCircuitEnv(gym.Env):
 
     def reset(self, seed=None, options=None):
         super().reset(seed=seed)
-        
-        # Initialize near default parameters with noise
-        defaults_arr = []
-        for i, name in enumerate(self.param_names):
-            if name in default_params:
-                defaults_arr.append(float(default_params[name]))
-            else:
-                 defaults_arr.append((self.bounds_high[i] + self.bounds_low[i])/2)
-        
-        defaults_arr = np.array(defaults_arr)
-        # Normalize to [-1, 1]
-        defaults_norm = 2.0 * (defaults_arr - self.bounds_low) / (self.bounds_high - self.bounds_low) - 1.0
-        
-        # Add Exploration Noise
-        # Reduced noise from 0.3 to 0.05 to ensure initial circuit is functional
-        noise = np.random.normal(0, 0.05, size=len(defaults_norm))
-        initial_action = np.clip(defaults_norm + noise, -1.0, 1.0)
-        
+
+        # Cold-start: uniform random in [-1, 1]^d (action space), matching the
+        # init regime used by all other baselines in this benchmark. The prior
+        # implementation warm-started from `default_params + 5% noise`, which
+        # gave PPO a hand-tuned starting circuit (ripple≈3.7dB, peaking≈0.09dB)
+        # and produced an unfair head-start in convergence plots.
+        initial_action = np.random.uniform(-1.0, 1.0,
+                                           size=len(self.param_names))
+
         self.current_params = self.denormalize_action(initial_action)
         self.current_metrics = self._compute_all_metrics(self.current_params)
         

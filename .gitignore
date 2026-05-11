@@ -31,3 +31,19 @@ rl_tensorboard*/
 report.log
 sweep_*.py
 tune_*.py
+dnn_opt_data/
+
+# Claude Code session data — NEVER commit
+.claude/
+
+# Internal sweep / trace / plotting scaffolding
+traces*/
+figures_convergence/
+bench_*.py
+plot_convergence.py
+plot_zoaf_ablation.py
+sweep_*.log
+sweep_*.json
+sweep_*_summary.json
+RESULTS_FOR_PAPER.md
+dnn_opt_data/
