@@ -23,3 +23,11 @@ Thumbs.db
 *_result.json
 *_results.json
 runs/
+comparison_results*/
+
+# AutoCkt PPO training byproducts
+rl_logs*/
+rl_tensorboard*/
+report.log
+sweep_*.py
+tune_*.py

@@ -71,6 +71,22 @@ Available objectives:
 
 Run `python -m zoaf.zoaf_22param --help` for the full list of flags.
 
+## Baselines
+
+The same 22-parameter benchmark can be optimized with five reference methods
+under `baselines/`:
+
+```bash
+python -m baselines.cmaes_22param --objective peaking --max_evals 100 --popsize 10 --seed 1
+python -m baselines.de_22param    --objective peaking --budget 100   --popsize 10 --seed 1
+python -m baselines.pso_22param   --objective peaking --budget 100                --seed 1
+python -m baselines.turbo_22param --objective peaking --total_budget 100 --n_initial 30 --seed 1
+python -m baselines.autockt.train_autockt --objective peaking --budget 100
+```
+
+CMA-ES / DE / PSO / TuRBO only need `numpy + scipy + scikit-learn`; AutoCkt
+also needs `gymnasium + stable-baselines3`. See `requirements.txt`.
+
 ## License
 
 MIT
