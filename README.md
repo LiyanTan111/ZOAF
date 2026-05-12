@@ -41,7 +41,7 @@ pip install -r requirements.txt
 ```bash
 export PYTHONPATH=$(pwd)
 
-# 22-parameter amplifier — minimize passband ripple
+# Two-Stage Cascaded Signal-Conditioning Amplifier — minimize passband ripple
 python -m zoaf.zoaf_22param \
     --objective ripple \
     --candidates 10 --sgd_iterations 8 --sgd_K 2 --cgd_iterations 1 \
@@ -50,7 +50,7 @@ python -m zoaf.zoaf_22param \
 ```
 
 ```bash
-# 22-parameter amplifier — minimize peaking
+# Two-Stage Cascaded Signal-Conditioning Amplifier — minimize peaking
 python -m zoaf.zoaf_22param \
     --objective peaking \
     --candidates 10 --sgd_iterations 8 --sgd_K 2 --cgd_iterations 1 \
@@ -66,15 +66,16 @@ python -m zoaf.zoaf_10param \
 ```
 
 Available objectives:
-- 10-param: `gain`, `gbp`, `power_efficiency`
-- 22-param: `gain`, `gbp`, `ripple`, `peaking`, `overshoot`
+- `zoaf.zoaf_10param`: `gain`, `gbp`, `power_efficiency`
+- `zoaf.zoaf_22param` (Two-Stage Cascaded Signal-Conditioning Amplifier):
+  `gain`, `gbp`, `ripple`, `peaking`, `overshoot`
 
 Run `python -m zoaf.zoaf_22param --help` for the full list of flags.
 
 ## Baselines
 
-The same 22-parameter benchmark can be optimized with five reference methods
-under `baselines/`:
+The same Two-Stage Cascaded Signal-Conditioning Amplifier benchmark can be
+optimized with five reference methods under `baselines/`:
 
 ```bash
 python -m baselines.cmaes_22param --objective peaking --max_evals 100 --popsize 10 --seed 1
@@ -92,6 +93,79 @@ python -m baselines.dnn_opt.dnn_runner --optimize --target_peaking 0.1
 CMA-ES / DE / PSO / TuRBO only need `numpy + scipy + scikit-learn`; AutoCkt
 also needs `gymnasium + stable-baselines3`; DNN-Opt needs `torch`.
 See `requirements.txt`.
+
+## Reproducing the Two-Stage Cascaded Signal-Conditioning Amplifier benchmark
+
+The headline numbers in the paper are produced by running each method
+under the protocol below.
+
+| Setting | Value |
+|---|---|
+| Random seeds | `1, 2, ..., 100` (one independent run per seed) |
+| SPICE budget per run | `100` evaluations |
+| Hyper-parameters | as shown in the per-method commands below (paper defaults) |
+| Aggregation | per-seed best, then min / 10th pct / median / mean / 90th pct / max |
+
+All commands assume `PYTHONPATH=$(pwd)`. Replace `--seed 1` with each value
+in `1..100` to reproduce the full sweep, then aggregate the printed best
+value across the 100 runs.
+
+```bash
+# ZOAF (ours)
+python -m zoaf.zoaf_22param \
+    --objective peaking \
+    --candidates 10 --sgd_iterations 8 --sgd_K 2 --cgd_iterations 1 \
+    --sgd_lr 0.1 --sgd_mu 0.05 --cgd_lr 0.05 --cgd_mu 0.3 \
+    --seed 1
+```
+
+```bash
+# CMA-ES
+python -m baselines.cmaes_22param \
+    --objective peaking --max_evals 100 --popsize 10 --seed 1
+```
+
+```bash
+# Differential Evolution (DE)
+python -m baselines.de_22param \
+    --objective peaking --budget 100 --popsize 10 --seed 1
+```
+
+```bash
+# Particle Swarm Optimization (PSO)
+python -m baselines.pso_22param \
+    --objective peaking --budget 100 --seed 1
+```
+
+```bash
+# TuRBO-1
+python -m baselines.turbo_22param \
+    --objective peaking --total_budget 100 --n_initial 30 --seed 1
+```
+
+```bash
+# AutoCkt (PPO). The training script does not expose a --seed flag; seed
+# control is via setting numpy / torch / stable-baselines3 RNG globally
+# before launching, e.g. `PYTHONHASHSEED=1 python -c "import random, \
+# numpy, torch; random.seed(1); numpy.random.seed(1); torch.manual_seed(1)" \
+# && python -m baselines.autockt.train_autockt ...`
+python -m baselines.autockt.train_autockt --objective peaking --budget 100
+```
+
+```bash
+# DNN-Opt (3-stage workflow: collect → train → optimise).
+# All 3 stages combined to consume 100 SPICE evaluations: 99 random
+# samples for surrogate training + 1 Actor-recommended verification.
+python -m baselines.dnn_opt.dnn_runner --collect --samples 99
+python -m baselines.dnn_opt.dnn_runner --train --train_focus peaking
+python -m baselines.dnn_opt.dnn_runner --optimize --target_peaking 0.001
+```
+
+Substitute `--objective` with any supported metric (`ripple`, `peaking`,
+`overshoot`, `gbp`, `gain`) and the matching `--target_*` flag for DNN-Opt.
+Each method prints a final summary line of the form `Best <objective>: <value>`
+(ZOAF prints `Best objective: <signed value>`; for minimisation objectives
+the printed value is the negation of the physical metric).
 
 ## License
 
