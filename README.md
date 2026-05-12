@@ -75,24 +75,20 @@ Run `python -m zoaf.zoaf_22param --help` for the full list of flags.
 ## Baselines
 
 The same Two-Stage Cascaded Signal-Conditioning Amplifier benchmark can be
-optimized with five reference methods under `baselines/`:
+optimized with six reference methods under `baselines/`:
 
-```bash
-python -m baselines.cmaes_22param --objective peaking --max_evals 100 --seed 1
-python -m baselines.de_22param    --objective peaking --budget 100   --popsize 10 --seed 1
-python -m baselines.pso_22param   --objective peaking --budget 100                --seed 1
-python -m baselines.turbo_22param --objective peaking --total_budget 100 --n_initial 30 --seed 1
-python -m baselines.autockt.train_autockt --objective peaking --budget 100
-
-# DNN-Opt: 3 stages — collect data, train DNN, then inference
-python -m baselines.dnn_opt.dnn_runner --collect --samples 1000
-python -m baselines.dnn_opt.dnn_runner --train --train_focus peaking
-python -m baselines.dnn_opt.dnn_runner --optimize --target_peaking 0.1
-```
+- **CMA-ES** — `baselines.cmaes_22param`
+- **Differential Evolution (DE)** — `baselines.de_22param`
+- **Particle Swarm Optimization (PSO)** — `baselines.pso_22param`
+- **TuRBO-1** (trust-region Bayesian optimization) — `baselines.turbo_22param`
+- **AutoCkt** (PPO reinforcement learning) — `baselines.autockt.train_autockt`
+- **DNN-Opt** (DNN surrogate + Actor) — `baselines.dnn_opt.dnn_runner`
 
 CMA-ES / DE / PSO / TuRBO only need `numpy + scipy + scikit-learn`; AutoCkt
-also needs `gymnasium + stable-baselines3`; DNN-Opt needs `torch`.
-See `requirements.txt`.
+also needs `gymnasium + stable-baselines3`; DNN-Opt needs `torch`. See
+`requirements.txt`. Concrete per-method invocations are listed in the
+[Reproducing](#reproducing-the-two-stage-cascaded-signal-conditioning-amplifier-benchmark)
+section below.
 
 ## Reproducing the Two-Stage Cascaded Signal-Conditioning Amplifier benchmark
 
@@ -180,4 +176,5 @@ the printed value is the negation of the physical metric).
 
 ## License
 
-MIT
+This project is released under the MIT License. See [`LICENSE`](LICENSE)
+for the full text.
