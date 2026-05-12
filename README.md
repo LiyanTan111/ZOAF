@@ -78,7 +78,7 @@ The same Two-Stage Cascaded Signal-Conditioning Amplifier benchmark can be
 optimized with five reference methods under `baselines/`:
 
 ```bash
-python -m baselines.cmaes_22param --objective peaking --max_evals 100 --popsize 10 --seed 1
+python -m baselines.cmaes_22param --objective peaking --max_evals 100 --seed 1
 python -m baselines.de_22param    --objective peaking --budget 100   --popsize 10 --seed 1
 python -m baselines.pso_22param   --objective peaking --budget 100                --seed 1
 python -m baselines.turbo_22param --objective peaking --total_budget 100 --n_initial 30 --seed 1
@@ -95,6 +95,17 @@ also needs `gymnasium + stable-baselines3`; DNN-Opt needs `torch`.
 See `requirements.txt`.
 
 ## Reproducing the Two-Stage Cascaded Signal-Conditioning Amplifier benchmark
+
+Headline result (peaking, 100 random seeds, 100-evaluation budget):
+
+![Best-so-far convergence on peaking](figures/convergence_peaking.png)
+
+Solid lines: median across 100 seeds; shaded bands: inter-quartile range
+(25th–75th percentile); dotted lines: 10th and 90th percentiles. Convergence
+curves for ripple and overshoot are in
+[`figures/convergence_ripple.{png,pdf}`](figures/convergence_ripple.pdf)
+and
+[`figures/convergence_overshoot.{png,pdf}`](figures/convergence_overshoot.pdf).
 
 The headline numbers in the paper are produced by running each method
 under the protocol below.
@@ -120,9 +131,9 @@ python -m zoaf.zoaf_22param \
 ```
 
 ```bash
-# CMA-ES
+# CMA-ES (popsize defaults to 4+⌊3·ln(d)⌋ = 13 for d=22)
 python -m baselines.cmaes_22param \
-    --objective peaking --max_evals 100 --popsize 10 --seed 1
+    --objective peaking --max_evals 100 --seed 1
 ```
 
 ```bash
