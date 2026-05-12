@@ -353,7 +353,7 @@ def main():
     best_metrics = extract_metrics(best_analysis, verbose=True)
     
     print('\n' + '='*60)
-    print(f'DE finished. Best {args.objective}: {best_f:.4f}')
+    print(f'DE finished. Best {args.objective}: {best_f:.6e}')
     print(f'Evaluations: {n_evals}, Time: {elapsed:.2f}s')
     print('='*60)
     
