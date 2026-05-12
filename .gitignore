@@ -19,7 +19,7 @@ venv/
 .DS_Store
 Thumbs.db
 
-# ZOAF runtime artifacts (per-run JSON dumps land here when --save is used)
+# Per-run result dumps (created with `--save`)
 *_result.json
 *_results.json
 runs/
@@ -29,21 +29,6 @@ comparison_results*/
 rl_logs*/
 rl_tensorboard*/
 report.log
-sweep_*.py
-tune_*.py
-dnn_opt_data/
 
-# Claude Code session data — NEVER commit
-.claude/
-
-# Internal sweep / trace / plotting scaffolding
-traces*/
-figures_convergence/
-bench_*.py
-plot_convergence.py
-plot_zoaf_ablation.py
-sweep_*.log
-sweep_*.json
-sweep_*_summary.json
-RESULTS_FOR_PAPER.md
+# DNN-Opt scratch / training byproducts
 dnn_opt_data/
