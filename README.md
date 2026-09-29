@@ -1,4 +1,17 @@
-# ZOAF: Towards Efficient Zeroth-Order Optimization for Analog/RF Circuit Design
+<h1 align="center">ZOAF: Towards Efficient Zeroth-Order Optimization for Analog/RF Circuit Design</h1>
+
+<p align="center"><b>Under review</b></p>
+
+<p align="center">
+Liyan Tan<sup>1</sup>, Yequan Zhao<sup>1</sup>, Jinming Lu<sup>1</sup>, Ben F. Jamroz<sup>2</sup>, Ari Feldman<sup>2</sup>, Zheng Zhang<sup>1</sup><br>
+<sup>1</sup>University of California, Santa Barbara &nbsp;&nbsp; <sup>2</sup>National Institute of Standards and Technology
+</p>
+
+<p align="center">
+<a href="https://arxiv.org/abs/2606.02869">arXiv</a> &nbsp;·&nbsp;
+<a href="https://arxiv.org/pdf/2606.02869">PDF</a> &nbsp;·&nbsp;
+<a href="https://liyantan111.github.io/papers/zoaf/">Project page</a>
+</p>
 
 ZOAF is a sample-efficient zero-order optimization framework for analog and
 RF circuit parameter design. It treats the SPICE simulator as a **black box**
@@ -173,6 +186,22 @@ Substitute `--objective` with any supported metric (`ripple`, `peaking`,
 Each method prints a final summary line of the form `Best <objective>: <value>`
 (ZOAF prints `Best objective: <signed value>`; for minimisation objectives
 the printed value is the negation of the physical metric).
+
+## Citation
+
+```bibtex
+@article{tan2026zoaf,
+  title   = {ZOAF: Towards Efficient Zeroth-Order Optimization for Analog/RF Circuit Design},
+  author  = {Tan, Liyan and Zhao, Yequan and Lu, Jinming and Jamroz, Ben F. and Feldman, Ari and Zhang, Zheng},
+  journal = {arXiv preprint arXiv:2606.02869},
+  year    = {2026}
+}
+```
+
+## Acknowledgment
+
+This work was supported by the National Institute of Standards and Technology
+(NIST) under Award #70NANB24H084.
 
 ## License
 
