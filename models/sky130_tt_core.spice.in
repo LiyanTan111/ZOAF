@@ -1,0 +1,13 @@
+* Trimmed SKY130 tt corner: only sky130_fd_pr__nfet_01v8 / pfet_01v8 (+ mismatch stubs).
+* Built from the sky130 PDK bundled with AnalogGym (PDK/sky130_pdk.zip); {PDK} is replaced
+* at run time by $SKY130_DIR (see benchmarks/aglib.py).
+.option scale=1.0u
+.include "{PDK}/libs.tech/ngspice/parameters/lod.spice"
+.param
++ lv_dlc_rotweak = .00e-9
++ sky130_fd_pr__nfet_01v8__dlc_rotweak = lv_dlc_rotweak
++ sky130_fd_pr__pfet_01v8__dlc_rotweak = lv_dlc_rotweak
+.include "{PDK}/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_01v8__tt.pm3.spice"
+.include "{PDK}/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_01v8__mismatch.corner.spice"
+.include "{PDK}/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_01v8__tt.corner.spice"
+.include "{PDK}/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_01v8__mismatch.corner.spice"

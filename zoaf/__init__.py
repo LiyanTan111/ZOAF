@@ -1,4 +1,4 @@
-"""ZOAF — sample-efficient zeroth-order optimization."""
-from zoaf.zoaf_core import ZOAF, ZOAFResult
+"""ZOAF: constraint-aware multi-output zeroth-order optimisation."""
+from .optimizer import ZOAF, Evaluation, Result, ZOAFConfig, minimize
 
-__all__ = ["ZOAF", "ZOAFResult"]
+__all__ = ["ZOAF", "ZOAFConfig", "Evaluation", "Result", "minimize"]

@@ -1,34 +1,4 @@
-# Python
 __pycache__/
 *.py[cod]
-*.egg-info/
-*.egg
-.pytest_cache/
-
-# Environments
-.venv/
-venv/
-.env
-
-# Editors
-.vscode/
-.idea/
-*.swp
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Per-run result dumps (created with `--save`)
-*_result.json
-*_results.json
-runs/
-comparison_results*/
-
-# AutoCkt PPO training byproducts
-rl_logs*/
-rl_tensorboard*/
-report.log
-
-# DNN-Opt scratch / training byproducts
-dnn_opt_data/
+results/
+bsim4*.out
