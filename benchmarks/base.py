@@ -2,7 +2,7 @@
 
 Every benchmark is a constrained single-objective sizing problem
 
-    minimise  power(x)   s.t.  spec_i(x) >= / <= target_i,   lo <= x <= hi
+    minimise  objective(x)   s.t.  spec_i(x) >= / <= target_i,   lo <= x <= hi
 
 The optimiser sees a normalised design vector u in [0, 1]^d (log-scaled for
 quantities spanning decades).  `Problem.evaluate(u)` runs one simulation and

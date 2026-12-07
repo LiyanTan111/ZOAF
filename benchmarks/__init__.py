@@ -1,18 +1,24 @@
-"""The eight sizing benchmarks of the paper (transistor level, ngspice).
+"""Sizing benchmarks of the paper (transistor level, ngspice).
 
-    45 nm PTM (BSIM4), models/ptm45_bulk.lib
-        opamp       two-stage Miller op-amp                            d = 13
-        lna         cascode LNA, 5-6 GHz, spiral inductors, IIP3 spec  d = 15
-        cmota       current-mirror OTA                                 d = 17
-        fcota       folded-cascode OTA                                 d = 18
-        lna2        two-stage cascode LNA, 5-6 GHz, IIP3 spec          d = 26
-    SkyWater sky130, three-stage amplifiers from AnalogGym
-        smc         SMC, AnalogGym's grouped variables                 d = 23
-        tcfc        TCFC, AnalogGym's grouped variables                d = 24
-        dfcfc2_pd   DFCFC2, one W/L/M per transistor                   d = 69
+    Primary power-minimization suite:
+        opamp           two-stage Miller op-amp                            d = 13
+        lna             cascode LNA, 5-6 GHz, spiral inductors, IIP3 spec  d = 15
+        cmota           current-mirror OTA                                 d = 17
+        fcota           folded-cascode OTA                                 d = 18
+        smc             AnalogGym SMC, grouped variables                   d = 23
+        tcfc            AnalogGym TCFC, grouped variables                  d = 24
+        lna2            two-stage cascode LNA, 5-6 GHz, IIP3 spec          d = 26
+        dfcfc2_pd       AnalogGym DFCFC2, one W/L/M per transistor         d = 69
+
+    Alternative-objective suite (power constrained):
+        tcfc_ugbw       TCFC, maximize UGBW (power <= 100 uW)              d = 24
+        lna2_area       2-stage LNA, minimize inductor area (power <= 10 mW) d = 26
+        dfcfc2_pd_fom   DFCFC2-pd, maximize FoM_S (power <= 300 uW)        d = 69
 """
 
-NAMES = ["opamp", "lna", "cmota", "fcota", "smc", "tcfc", "lna2", "dfcfc2_pd"]
+PRIMARY_NAMES = ["opamp", "lna", "cmota", "fcota", "smc", "tcfc", "lna2", "dfcfc2_pd"]
+ALT_OBJ_NAMES = ["tcfc_ugbw", "lna2_area", "dfcfc2_pd_fom"]
+NAMES = PRIMARY_NAMES + ALT_OBJ_NAMES
 
 
 def get_problem(name: str):
@@ -35,4 +41,13 @@ def get_problem(name: str):
         from .aglib import AnalogGymAmp
         circuit = {"smc": "Fan_SMC_Pin_3", "tcfc": "Peng_TCFC_Pin_3", "dfcfc2_pd": "Leung_DFCFC2_Pin_3"}
         return AnalogGymAmp(circuit[name], "perdev" if name.endswith("_pd") else "grouped")
+    if name == "tcfc_ugbw":
+        from .alt_obj import TCFCMaxUGBW
+        return TCFCMaxUGBW()
+    if name == "lna2_area":
+        from .alt_obj import TwoStageLNAMinArea
+        return TwoStageLNAMinArea()
+    if name == "dfcfc2_pd_fom":
+        from .alt_obj import DFCFC2PerDevMaxFoM
+        return DFCFC2PerDevMaxFoM()
     raise KeyError(f"unknown benchmark {name!r}; choose from {NAMES}")
